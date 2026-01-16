@@ -8,7 +8,7 @@ pub struct Worker {
 
     pub worker_pubkey: Pubkey,
     
-    #[max_len= 10]
+    #[max_len(10)]
     pub name: String,
     
     pub salary: u64,

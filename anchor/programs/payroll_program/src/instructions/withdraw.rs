@@ -1,7 +1,6 @@
 use anchor_lang::prelude::*;
 use crate::errors::ErrorCode;
 use crate::states::organization::Organization;
-use anchor_lang::system_program;
 
 
 pub fn withdraw(ctx: Context<Withdraw>, amount: u64) -> Result<()> {
@@ -16,9 +15,9 @@ pub fn withdraw(ctx: Context<Withdraw>, amount: u64) -> Result<()> {
         ErrorCode::InsufficientFunds
     );
 
-    **ctx.accounts.organization.to_account_info().try_borrow_mut_lamports() -= amount;
+    **ctx.accounts.organization.to_account_info().try_borrow_mut_lamports()? -= amount;
 
-    **ctx.accounts.signer.to_account_info().try_borrow_mut_lamports() += amount;
+    **ctx.accounts.signer.to_account_info().try_borrow_mut_lamports()? += amount;
 
     ctx.accounts.organization.treasury -= amount;
     
@@ -34,7 +33,7 @@ pub struct Withdraw<'info> {
     
     #[account(
         mut,
-        has_one = signer @ ErrorCode::Unauthorized,
+        constraint = organization.authority == signer.key() @ ErrorCode::Unauthorized,
         seeds = [
             b"organization".as_ref(),
             signer.key().as_ref(),

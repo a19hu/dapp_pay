@@ -16,8 +16,8 @@ pub fn create_org(ctx: Context<CreateOrg>, name:String) -> Result<()> {
     organization.name = name;
     organization.treasury = 0;
     organization.workers_count = 0;
-    organization.created_at = Clock::get().unwrap().unix_timestamp;
-    organization.bump = ctx.bump.organization;
+    organization.created_at = Clock::get().unwrap().unix_timestamp as u64;
+    organization.bump = ctx.bumps.organization;
 
 
     msg!("Organization created successfully");

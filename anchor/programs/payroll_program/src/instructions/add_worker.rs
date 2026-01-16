@@ -20,8 +20,8 @@ pub fn add_worker(ctx: Context<AddWorker>, salary: u64) -> Result<()> {
     worker.name = ctx.accounts.worker_pubkey.key().to_string();
     worker.salary = salary;
     worker.last_paid_cycle = 0;
-    worker.created_at = Clock::get().unwrap().unix_timestamp;
-    worker.bump = ctx.bump.worker;
+    worker.created_at = Clock::get().unwrap().unix_timestamp as u64;
+    worker.bump = ctx.bumps.worker;
 
     organization.workers_count += 1;
 
@@ -51,11 +51,12 @@ pub struct AddWorker<'info> {
     )]
     pub worker: Account<'info, Worker>,
 
+    /// CHECK: Used for PDA derivation
     pub worker_pubkey: AccountInfo<'info>,
 
     #[account(
         mut,
-        has_one = signer  @ ErrorCode::Unauthorized,
+        constraint = organization.authority == signer.key() @ ErrorCode::Unauthorized,
         seeds = [
             b"organization".as_ref(),
             signer.key().as_ref(),

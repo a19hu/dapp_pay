@@ -10,7 +10,6 @@ pub enum ErrorCode {
     #[msg("Invalid Organization name length")]
     InvalidOrgNameLength,
 
-
     #[msg("Invalid salary amount")]
     InvalidSalaryAmount,
 
@@ -28,4 +27,13 @@ pub enum ErrorCode {
 
     #[msg("Invalid worker wallet pubkey")]
     InvalidWorkerWallet,
+
+    #[msg("Math overflow")]
+    MathOverflow,
+
+    #[msg("Invalid number of accounts")]
+    InvalidNumberOfAccounts,
+
+    #[msg("Invalid PDA")]
+    InvalidPDA,
 }

@@ -34,7 +34,7 @@ pub struct FundTreasury<'info> {
 
     #[account(
         mut,
-        has_one = signer @ ErrorCode::Unauthorized,
+        constraint = organization.authority == signer.key() @ ErrorCode::Unauthorized,
         seeds = [
             b"organization".as_ref(),
             signer.key().as_ref(),
